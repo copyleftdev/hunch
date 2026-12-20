@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publish a Hunch playbook on GitHub | Hunch</title>
+<meta name="description" content="Create a reusable AI decision playbook from the Hunch template. Test synthetic examples, tag a release and opt into registry discovery.">
+<link rel="canonical" href="https://copyleftdev.github.io/hunch/publish-playbooks/">
+<link rel="icon" href="../brand/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guide.css">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunch">
+<meta property="og:title" content="Publish a Hunch playbook on GitHub">
+<meta property="og:description" content="Create a reusable AI decision playbook from the Hunch template. Test synthetic examples, tag a release and opt into registry discovery.">
+<meta property="og:url" content="https://copyleftdev.github.io/hunch/publish-playbooks/">
+<meta property="og:image" content="https://copyleftdev.github.io/hunch/brand/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hunch: Make AI decisions reproducible. An eye surrounded by geometric petals.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Publish a Hunch playbook on GitHub",
+  "description": "Create a reusable AI decision playbook from the Hunch template. Test synthetic examples, tag a release and opt into registry discovery.",
+  "url": "https://copyleftdev.github.io/hunch/publish-playbooks/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Hunch",
+    "url": "https://copyleftdev.github.io/hunch/"
+  },
+  "image": "https://copyleftdev.github.io/hunch/brand/social.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://copyleftdev.github.io/hunch/publish-playbooks/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hunch",
+          "item": "https://copyleftdev.github.io/hunch/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Publish a Hunch playbook on GitHub",
+          "item": "https://copyleftdev.github.io/hunch/publish-playbooks/"
+        }
+      ]
+    }
+  }
+}
+</script>
+</head>
+<body>
+<header><a href="../"><img src="../brand/mark.svg" alt="" width="36" height="36">Hunch</a><a href="../#ecosystem">Ecosystem</a><a href="https://copyleftdev.github.io/hunch-registry/">Registry ↗</a></header>
+<main><article>
+<small>Developer guide · Draft 0.2</small>
+<h1>Publish a Hunch playbook on GitHub</h1>
+<p>A Hunch playbook lives in a repository you control. You choose the license, review the policy and publish versioned tags. People can install an exact release even if you never list it in the registry.</p>
+<h2>Start with the four source files</h2>
+<p><a href="https://github.com/copyleftdev/hunch-template/generate">Create a repository from the template</a>, wait for the starter files, then clone it. Use <code>hunch.toml</code> for the package version, <code>recipe.json</code> for the model and inputs, <code>questions.json</code> for the ordered questions and <code>policy.json</code> for the decision rules.</p>
+<h2>Test before tagging</h2>
+<p>With the <a href="https://github.com/copyleftdev/hunch-cli#install-the-release">Hunch CLI</a> installed, run these checks from the untouched starter. Use a new output path.</p>
+<pre><code>hunch build . ../compiled.json
+hunch validate ../compiled.json
+hunch try .
+hunch doctor . --query "billing tickets" --query "ticket routing" --strict</code></pre>
+<p>The starter returns review for a duplicate charge. Replace the synthetic cases and search terms when you change the task. Doctor checks whether the listing matches those terms; it does not verify the examples. Follow the <a href="https://github.com/copyleftdev/hunch-template#add-optional-examples-and-discovery-metadata">example checksum instructions</a> whenever you edit the fixtures.</p>
+<h2>What should stay private?</h2>
+<p>Inspect every example before publishing. A record can repeat the original request, including evidence. Use invented data. Removing the discovery topic does not hide files in a public repository.</p>
+<h2>Release and opt into search</h2>
+<p>Commit the reviewed files and push an annotated tag matching the manifest, such as <code>v1.0.0</code>. Never move a published tag. Increment the recipe revision when the compiled content changes. A listing-only edit needs a new package version but can keep the same recipe revision.</p>
+<p>Add the <code>hunch-playbook</code> topic to your independent public repository to opt in. While the catalog catches up, check the tags with <code>hunch search --refresh owner/repo --status</code>, replacing the placeholder with your lowercase repository name.</p>
+</article>
+<nav aria-label="Related guides"><small>Related guides</small><a href="../replay-ai-decisions/">Replay AI decisions without rerunning inference →</a><a href="../install-playbooks/">Find, install and lock AI playbooks →</a></nav>
+</main>
+</body></html>

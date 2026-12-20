@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find, install and lock AI playbooks | Hunch</title>
+<meta name="description" content="Search the Hunch registry by task, try a tagged playbook, and restore an exact version from a lockfile. Check cached recipes offline.">
+<link rel="canonical" href="https://copyleftdev.github.io/hunch/install-playbooks/">
+<link rel="icon" href="../brand/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guide.css">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunch">
+<meta property="og:title" content="Find, install and lock AI playbooks">
+<meta property="og:description" content="Search the Hunch registry by task, try a tagged playbook, and restore an exact version from a lockfile. Check cached recipes offline.">
+<meta property="og:url" content="https://copyleftdev.github.io/hunch/install-playbooks/">
+<meta property="og:image" content="https://copyleftdev.github.io/hunch/brand/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hunch: Make AI decisions reproducible. An eye surrounded by geometric petals.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Find, install and lock AI playbooks",
+  "description": "Search the Hunch registry by task, try a tagged playbook, and restore an exact version from a lockfile. Check cached recipes offline.",
+  "url": "https://copyleftdev.github.io/hunch/install-playbooks/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Hunch",
+    "url": "https://copyleftdev.github.io/hunch/"
+  },
+  "image": "https://copyleftdev.github.io/hunch/brand/social.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://copyleftdev.github.io/hunch/install-playbooks/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hunch",
+          "item": "https://copyleftdev.github.io/hunch/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Find, install and lock AI playbooks",
+          "item": "https://copyleftdev.github.io/hunch/install-playbooks/"
+        }
+      ]
+    }
+  }
+}
+</script>
+</head>
+<body>
+<header><a href="../"><img src="../brand/mark.svg" alt="" width="36" height="36">Hunch</a><a href="../#ecosystem">Ecosystem</a><a href="https://copyleftdev.github.io/hunch-registry/">Registry ↗</a></header>
+<main><article>
+<small>Developer guide · Draft 0.2</small>
+<h1>Find, install and lock AI playbooks</h1>
+<p>Suppose an editor wants to flag subtitles that omit a condition from spoken dialogue. Search by that task first. You can try the recorded examples before adding a dependency.</p>
+<h2>Search by task</h2>
+<p>Open the <a href="https://copyleftdev.github.io/hunch-registry/">Hunch registry</a> or <a href="https://github.com/copyleftdev/hunch-cli#install-the-release">install the CLI</a> and run:</p>
+<pre><code>hunch search "caption completeness" --public --status</code></pre>
+<p>Check <code>age_seconds</code> before relying on the list. It measures the age of the catalog, not the release. If you know the repository, sign in with <code>gh auth login</code> and check GitHub directly. This does not update the project.</p>
+<pre><code>hunch search --refresh copyleftdev/hunch-caption-gap --status
+hunch try copyleftdev/hunch-caption-gap@1.1.0</code></pre>
+<p>Caption Gap replays four synthetic cases. Three need review; the paraphrase passes. This tests the policy on recorded answers, not the quality of a live transcription.</p>
+<h2>Lock one version in a new project</h2>
+<p>Review the <a href="https://github.com/copyleftdev/hunch-caption-gap/tree/v1.1.0">tagged source</a> before trusting the pins. A checksum identifies bytes, not the publisher.</p>
+<pre><code>hunch init --project
+hunch add copyleftdev/hunch-caption-gap@1.1.0 --commit a50f7db9625038732312f2b72f51a2ab7238de66 --sha256 555145478ae51812d000d5ae801a7807bfbe726e5a86d1c277804ee0efa948bc
+hunch list</code></pre>
+<h2>Restore or verify?</h2>
+<p>Commit <code>hunch.project.json</code> and <code>hunch.lock</code> together. Ignore <code>.hunch/</code> and <code>.hunch-writing/</code>. On a fresh checkout, <code>hunch install</code> downloads the locked releases from GitHub without consulting the registry. On an existing checkout, <code>hunch install --offline</code> checks cached recipes. It cannot detect a moved remote tag.</p>
+</article>
+<nav aria-label="Related guides"><small>Related guides</small><a href="../replay-ai-decisions/">Replay AI decisions without rerunning inference →</a><a href="../publish-playbooks/">Publish a Hunch playbook on GitHub →</a></nav>
+</main>
+</body></html>

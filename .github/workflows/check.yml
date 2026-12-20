@@ -22,8 +22,13 @@ jobs:
       - name: Stage companion only
         run: |
           mkdir -p _site/brand
-          cp index.html _site/
-          cp brand/icon.svg brand/mark.svg _site/brand/
+          cp index.html guide.css sitemap.xml _site/
+          for guide in replay-ai-decisions install-playbooks publish-playbooks; do
+            mkdir -p "_site/$guide"
+            cp "$guide/index.html" "_site/$guide/"
+          done
+          cp brand/icon.svg brand/mark.svg brand/social.png _site/brand/
+          python tools/check_site.py _site
       - if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

@@ -3,8 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Follow a support ticket through Hunch, a draft specification for sharing and replaying AI decisions. Try a different policy without calling the model again.">
-<title>Hunch — The shape of a decision</title>
+<title>Hunch — Open Specification for Reproducible AI Decisions</title>
+<meta name="description" content="Hunch is an open format for AI decision playbooks. Replay recorded judgments, compare confidence thresholds and publish reusable policies without new inference.">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://copyleftdev.github.io/hunch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hunch">
+<meta property="og:url" content="https://copyleftdev.github.io/hunch/">
+<meta property="og:title" content="Hunch — Make AI decisions reproducible">
+<meta property="og:description" content="Change a confidence threshold and replay a decision without asking the model twice. Try the interactive example in Hunch Draft 0.2.">
+<meta property="og:image" content="https://copyleftdev.github.io/hunch/brand/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hunch: Make AI decisions reproducible. A central eye surrounded by geometric petals.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Hunch — Open Specification for Reproducible AI Decisions",
+  "url": "https://copyleftdev.github.io/hunch/",
+  "image": "https://copyleftdev.github.io/hunch/brand/social.png",
+  "inLanguage": "en",
+  "hasPart": [
+    {"@type":"TechArticle","url":"https://copyleftdev.github.io/hunch/replay-ai-decisions/","headline":"Replay AI decisions without rerunning inference"},
+    {"@type":"TechArticle","url":"https://copyleftdev.github.io/hunch/install-playbooks/","headline":"Find, install and lock AI playbooks"},
+    {"@type":"TechArticle","url":"https://copyleftdev.github.io/hunch/publish-playbooks/","headline":"Publish a Hunch playbook on GitHub"}
+  ],
+  "about": {
+    "@type": "TechArticle",
+    "name": "Hunch Draft 0.2",
+    "url": "https://github.com/copyleftdev/hunch/blob/main/0.2/SPECIFICATION.md",
+    "description": "An experimental specification for sharing AI playbooks and replaying deterministic policies against recorded judgments.",
+    "license": "https://github.com/copyleftdev/hunch/blob/main/LICENSE"
+  }
+}
+</script>
 <link rel="icon" href="brand/icon.svg" type="image/svg+xml">
 <style>
 :root{--paper:#faf5e9;--ink:#142f36;--rust:#a33725;--jade:#086456;--rule:#142f3640;--red:#ee5337;--sun:#ffbd41;--mint:#78c9ab;--sea:#087e75;--pad:clamp(24px,6vw,120px);--bar:82px}
@@ -15,11 +49,34 @@ main{display:grid;grid-template-columns:46% 54%;margin:auto;padding:0 var(--pad)
 @media(max-width:760px){:root{--bar:58px;--plate:min(36svh,82vw)}header small{display:none}.mark{font-size:25px}.mark svg{width:29px}header a{font-size:14px}main{display:block}figure{height:var(--plate);top:var(--bar);background:var(--paper);z-index:2}figure svg{height:100%;width:auto;max-width:100%}section{min-height:calc(100svh - var(--bar) - var(--plate));padding:24px 0 56px;scroll-margin-top:calc(var(--bar) + var(--plate))}article{margin-top:var(--bar)}main{padding-top:var(--bar)}article{margin-top:0}h1{font-size:clamp(72px,22vw,112px)}h2{font-size:clamp(40px,10vw,60px)}.intro{font-size:24px;margin-top:10px}.mini{margin-bottom:12px;font-size:10px}p,blockquote{margin-top:15px;font-size:16px}blockquote{font-size:24px}.go{margin-top:15px}footer{height:43px;font-size:10px}footer .swatches{display:none}nav a{width:32px}nav a:before{width:6px;height:6px}.demo,dl{margin-top:15px}.button{margin-top:18px}.links{gap:12px}}
 @media(max-height:540px){figure{position:relative;top:0}main{display:block;padding-top:var(--bar)}figure,figure svg{height:46svh}section{min-height:80svh;scroll-margin-top:var(--bar);padding:32px 0 70px}footer{height:40px}}
 @media print{header,footer,figure,.go{display:none}main{display:block}section{min-height:0;break-inside:avoid;padding:24px 0}}
+h1{font-size:clamp(46px,6.25vw,112px);letter-spacing:-.055em;line-height:1}
+h1 em{color:var(--rust)}
+h2{font-size:clamp(38px,4.6vw,84px);line-height:1.04}
+.intro{font-size:clamp(23px,2vw,34px);max-width:32ch}
+@media(max-width:760px){h1{font-size:clamp(37px,11.6vw,66px)}h2{font-size:clamp(32px,9.6vw,54px)}.intro{font-size:21px}}
+.routes{display:flex;align-items:center;gap:clamp(14px,2.5vw,40px)}.routes a:first-child{color:var(--jade);text-decoration:underline}
+#ecosystem{grid-column:1/-1;display:block;border-top:2px solid var(--ink);padding:40px 0 110px;scroll-margin-top:var(--bar)}
+.guide{display:grid;grid-template-columns:40% 1fr;gap:6%;margin-bottom:52px}
+.guide h3{font:400 clamp(26px,2.25vw,42px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0}
+.guide p{max-width:58ch;margin:8px 0}.guide .intro{max-width:26ch;margin:22px 0}
+.guide a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--jade)}.guide a:hover{color:var(--rust)}
+.guide .links{gap:0 22px}.guide .item{border-top:1px solid var(--rule);padding:20px 0 12px}
+.guide code{font-size:.9em;overflow-wrap:anywhere}.guide pre{background:var(--ink);color:var(--paper);font:16px/1.7 monospace;padding:18px;margin:16px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.guide>div{min-width:0}.guide .examples a{display:flex;justify-content:space-between;text-decoration:none;font:400 24px Georgia,serif;letter-spacing:-.025em}.examples a:after{content:'↗';font:18px Arial}.examples .item{padding:8px 0}.examples p{margin:0 0 10px}
+@media(max-width:900px){header small{display:none}.guide{display:block}.guide>div+div{margin-top:24px}}
+@media(max-width:760px){.routes a:nth-child(n+3){display:none}.mark{gap:5px}.mark img{width:28px;height:28px}.routes{gap:12px}#ecosystem{padding:28px 0 74px}.guide{margin-bottom:36px}.guide pre{font-size:14px;padding:12px}.guide .intro{margin:16px 0}.guide .links{gap:0 14px}}
+@media(max-width:410px){footer #caption{display:none}footer{justify-content:center}.routes a{font-size:13px}}
+main{display:block}.story{display:grid;grid-template-columns:46% 54%}
+@media(max-width:760px),(max-height:540px),print{.story{display:block}}
 </style>
 </head>
 <body>
-<header><a class="mark" href="#why"><img src="brand/mark.svg" width="38" height="38" alt="">Hunch <small>Draft 0.2</small></a><a href="0.2/SPECIFICATION.md" data-file>Read the spec ↗</a></header>
-<main>
+<header><a class="mark" href="#why"><img src="brand/mark.svg" width="38" height="38" alt="">Hunch <small>Draft 0.2</small></a>
+<div class="routes" role="navigation" aria-label="Hunch resources">
+<a href="#ecosystem">Ecosystem</a><a href="https://copyleftdev.github.io/hunch-registry/">Registry ↗</a>
+<a href="https://github.com/copyleftdev/hunch-cli#install-the-release">CLI ↗</a><a href="https://github.com/copyleftdev/hunch-template">Create ↗</a><a href="https://github.com/copyleftdev/hunch/blob/main/0.2/SPECIFICATION.md">Spec ↗</a>
+</div></header>
+<main><div class="story">
 <figure aria-hidden="true">
 <svg viewBox="-320 -320 640 640" xmlns="http://www.w3.org/2000/svg">
 <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path stroke="var(--paper)" stroke-width="2" d="M0 0V6"/></pattern></defs>
@@ -28,22 +85,57 @@ main{display:grid;grid-template-columns:46% 54%;margin:auto;padding:0 var(--pad)
 <g id="eye"><path d="M-84 0 Q0-91 84 0 Q0 91-84 0" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/><circle r="41" fill="var(--ink)"/><circle id="iris" r="25" fill="var(--sun)"/><circle r="13" fill="var(--ink)"/><circle cx="-6" cy="-7" r="5" fill="var(--paper)"/></g>
 </svg></figure>
 <article>
-<section id="why" data-name="Origin"><div class="mini">A decision specification · 0.2</div><h1>Hunch</h1><p class="intro">A way to share how an AI decision was made.</p><p>I wanted to borrow a Jev playbook, change one rule and see what happened. I didn’t want to rebuild someone else’s app or ask the model the same question twice.</p><a class="go" href="#evidence"><span aria-hidden="true">↓</span>Unfold a decision</a></section>
-<section id="evidence" data-name="Evidence"><div class="mini">01 / Evidence</div><h2>What did the<br>model <em>see?</em></h2><blockquote>“My subscription was billed twice.”</blockquote><p>This is a sample support ticket. The recipe asks which queue should handle it. The ticket itself stays in a separate evidence file, so you can share the recipe without sharing a customer’s words.</p><a class="go" data-file href="0.2/examples/evidence.json">View sample evidence ↗</a></section>
-<section id="judgment" data-name="Judgment"><div class="mini">02 / Judgment</div><h2>Keep the<br><em>uncertainty.</em></h2><p>The model picked billing. Its reported confidence differs from the probability it assigned to billing. Hunch keeps both so a reader knows which number the rule uses.</p><dl><div><dt>Choice</dt><dd>Billing</dd></div><div><dt>Billing probability</dt><dd>95%</dd></div><div><dt>Confidence</dt><dd>90%</dd></div></dl><a class="go" data-file href="0.2/examples/record.json">Inspect the record ↗</a></section>
-<section id="policy" data-name="Policy"><div class="mini">03 / Policy · Try it</div><h2>Move the <em>line.</em></h2><p>Send this ticket for review if confidence falls below the cutoff. Move it to 90% or less and the same answer passes. This replay runs in your browser.</p><div class="demo"><div class="row"><label for="cut">Confidence cutoff</label><strong id="value">92.5%</strong></div><input id="cut" type="range" min="800" max="1000" step="1" value="925"><div class="row"><span>Outcome</span><output for="cut">Review · rule 1</output></div><button id="reset">Reset to 92.5%</button></div></section>
-<section id="replay" data-name="Replay"><div class="mini">04 / Replay</div><h2>Same record.<br><em>Same reason.</em></h2><p>A Python reader and a Rust reader should agree on the outcome and the rule that produced it. Change the ticket, question order or model, and the old record no longer matches.</p><p>Hunch returns <strong>incomplete</strong> for a valid but different request. A malformed record is <strong>invalid</strong>. Neither counts as a pass.</p><a class="go" data-file href="0.2/examples/route.json">See the routing recipe ↗</a></section>
-<section id="share" data-name="Exchange"><div class="mini">05 / Exchange</div><h2>Take it<br><em>apart.</em></h2><p>Start with the routing recipe. Read the rules, run the test cases, or write a reader in your own language. Hunch describes a decision. Your application decides whether to act.</p><a id="repo" class="button" href="0.2/SPECIFICATION.md">Read Draft 0.2 ↗</a><div class="links"><a data-file href="0.2/recipe.schema.json">Recipe schema</a><a data-file href="0.2/conformance/playbook.jsonl">Test cases</a><a href="#why">Back to top ↑</a></div></section>
-</article></main>
+<section id="why" data-name="Origin"><div class="mini">The shape of a decision · Draft 0.2</div><h1>Make AI decisions <em>reproducible.</em></h1><p class="intro">Hunch is an open format for sharing AI playbooks and testing new rules against recorded judgments without running inference again.</p><p>I wanted to borrow a Jev playbook, change one rule and see what happened, without rebuilding someone else’s app.</p><a class="go" href="#evidence"><span aria-hidden="true">↓</span>Unfold a decision</a></section>
+<section id="evidence" data-name="Evidence"><div class="mini">01 / Evidence</div><h2>Separate AI playbooks from <em>private data.</em></h2><blockquote>“My subscription was billed twice.”</blockquote><p>This is a sample support ticket. The recipe asks which queue should handle it. Share the recipe and keep the ticket and its recorded request private.</p><a class="go" href="https://github.com/copyleftdev/hunch/blob/main/0.2/examples/evidence.json">View sample evidence ↗</a></section>
+<section id="judgment" data-name="Judgment"><div class="mini">02 / Judgment</div><h2>Preserve model <em>confidence.</em></h2><p>The model picked billing. Its reported confidence differs from the probability it assigned to billing. Hunch keeps both so a reader knows which number the rule uses.</p><dl><div><dt>Choice</dt><dd>Billing</dd></div><div><dt>Billing probability</dt><dd>95%</dd></div><div><dt>Confidence</dt><dd>90%</dd></div></dl><a class="go" href="https://github.com/copyleftdev/hunch/blob/main/0.2/examples/record.json">Inspect the record ↗</a></section>
+<section id="policy" data-name="Policy"><div class="mini">03 / Policy · Try it</div><h2>Set a confidence <em>threshold.</em></h2><p>Send this ticket for review if confidence falls below the cutoff. Move the cutoff to 90% or less and the same answer passes. This replay runs in your browser.</p><div class="demo"><div class="row"><label for="cut">Confidence cutoff</label><strong id="value">92.5%</strong></div><input id="cut" type="range" min="800" max="1000" step="1" value="925"><div class="row"><span>Outcome</span><output for="cut">Review · rule 1</output></div><button id="reset">Reset to 92.5%</button></div></section>
+<section id="replay" data-name="Replay"><div class="mini">04 / Replay</div><h2>Replay AI decisions without <em>new inference.</em></h2><p>With the same record and policy, Python and Rust readers should agree on the outcome and the rule that produced it. Change the ticket, question order or model, and the old record no longer matches.</p><p>Hunch returns <strong>incomplete</strong> for a valid but different request. A malformed record is <strong>invalid</strong>. Neither counts as a pass.</p><a class="go" href="replay-ai-decisions/">Compare two confidence thresholds →</a><a class="go" href="https://github.com/copyleftdev/hunch/blob/main/0.2/examples/route.json">See the routing recipe ↗</a></section>
+<section id="share" data-name="Exchange"><div class="mini">05 / Exchange</div><h2>Share AI playbooks across <em>languages.</em></h2><p>Start with the routing recipe. Read the rules, run the test cases, or write a reader in your own language. Hunch describes a decision. Your application decides whether to act.</p><a id="repo" class="button" href="https://github.com/copyleftdev/hunch">Explore Hunch on GitHub ↗</a><div class="links"><a href="https://github.com/copyleftdev/hunch/blob/main/0.2/recipe.schema.json">Recipe schema</a><a href="https://github.com/copyleftdev/hunch/blob/main/0.2/conformance/playbook.jsonl">Test cases</a><a href="#why">Back to top ↑</a></div></section>
+<a class="go" href="#ecosystem">Explore the ecosystem ↓</a>
+</article></div>
+<section id="ecosystem" data-name="Ecosystem" aria-labelledby="guide-title">
+<div class="guide">
+<div>
+<div class="mini">06 / Ecosystem</div>
+<h2 id="guide-title">How Hunch <em>fits together.</em></h2>
+<p class="intro">Authors publish playbooks in their own GitHub repositories. You can borrow a rule, replay a decision or write your own reader.</p>
+<a href="#examples">See example playbooks ↓</a>
+<div class="links"><a href="replay-ai-decisions/">Replay a decision</a><a href="install-playbooks/">Install and lock playbooks</a><a href="publish-playbooks/">Publish a playbook</a></div>
+</div>
+<div>
+<div class="item"><h3>Find a playbook</h3>
+<p>Search the registry by task. Try “caption completeness” to find a playbook that flags missing dialogue in subtitles. Compare releases and inspect the author’s source before choosing one.</p>
+<div class="links"><a href="https://copyleftdev.github.io/hunch-registry/">Browse the registry ↗</a><a href="https://github.com/copyleftdev/hunch-registry">Run your own index ↗</a></div></div>
+<div class="item"><h3>Replay it with the CLI</h3>
+<p>Install the Hunch CLI and sign in with GitHub CLI (<code>gh auth login</code>). Try Caption Gap without adding it to your project.</p>
+<pre><code>hunch try copyleftdev/hunch-caption-gap@1.1.0</code></pre>
+<p>The four recorded examples return three reviews and one pass. Replay applies the rules to saved answers without calling a model.</p>
+<p>If you know the repository, you can install an exact release directly. Commit <code>hunch.project.json</code> and <code>hunch.lock</code> together so teammates can restore it.</p>
+<div class="links"><a href="https://github.com/copyleftdev/hunch-cli#install-the-release">Install the CLI ↗</a><a href="https://github.com/copyleftdev/hunch-cli#readme">CLI guide ↗</a></div></div>
+<div class="item"><h3>Publish your own</h3>
+<p>Start with the template. Edit the questions and policy, then run <code>hunch try .</code> on synthetic examples. Keep private evidence out of the repository.</p>
+<p>Tag a release to match the version in <code>hunch.toml</code>. Add the <code>hunch-playbook</code> topic to opt into discovery. The registry can lag behind a new tag.</p>
+<div class="links"><a href="https://github.com/copyleftdev/hunch-template/generate">Create a playbook ↗</a><a href="https://github.com/copyleftdev/hunch-template#readme">Author guide ↗</a></div></div>
+<div class="item"><h3>Build a reader in any language</h3>
+<p>Draft 0.2 defines how recipes, records and evidence fit together. Use the conformance cases to check that your reader returns the expected decision and rule index. The format doesn’t require GitHub or the Hunch CLI.</p>
+<div class="links"><a href="https://github.com/copyleftdev/hunch/blob/main/0.2/SPECIFICATION.md">Read the spec ↗</a><a href="https://github.com/copyleftdev/hunch/tree/main/0.2/conformance">Conformance suite ↗</a></div></div>
+</div></div>
+<div class="guide" id="examples" style="scroll-margin-top:var(--bar)">
+<div><div class="mini">Playbook directory</div><h2>What needs <em>review?</em></h2><p>Open a repository to see the questions, rules and examples behind each decision.</p></div>
+<div class="examples">
+<div class="item"><a href="https://github.com/copyleftdev/hunch-support-route">Support Route</a><p>Should a human check the queue chosen for a ticket?</p></div>
+<div class="item"><a href="https://github.com/copyleftdev/hunch-issue-intake">Issue Intake</a><p>Does a bug report give a maintainer enough detail to reproduce the problem?</p></div>
+<div class="item"><a href="https://github.com/copyleftdev/hunch-catalog-match">Catalog Match</a><p>Could two listings describe the same product, or are they different variants?</p></div>
+<div class="item"><a href="https://github.com/copyleftdev/hunch-claim-check">Claim Check</a><p>Does the supplied passage support an editorial claim?</p></div>
+<div class="item"><a href="https://github.com/copyleftdev/hunch-doc-drift">Doc Drift</a><p>Does a README command contradict the CLI’s own help?</p></div>
+<div class="item"><a href="https://github.com/copyleftdev/hunch-caption-gap">Caption Gap</a><p>Did the subtitles leave out a condition that changes what the speaker meant?</p></div>
+</div></div>
+<div class="links"><a href="#why">Back to top ↑</a><a href="#policy">Try the cutoff</a><a href="https://github.com/copyleftdev/hunch">Hunch on GitHub ↗</a></div>
+</section></main>
 <footer><span id="caption">00 / Origin</span><nav aria-label="Chapters"></nav><div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></footer>
 <script>
 const $=s=>document.querySelector(s), panels=[...document.querySelectorAll('section')];
-// Project Pages infers its own repository. Set explicitly for a custom domain.
-const override='';
-const owner=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i)?.[1];
-const project=location.pathname.split('/')[1];
-const github=override || (owner && /^[\w.-]+$/.test(project) && project!=='index.html' ? `https://github.com/${owner}/${project}`:'');
-if(github){$('#repo').href=github;$('#repo').textContent='Explore Hunch on GitHub ↗';document.querySelectorAll('[data-file]').forEach(a=>a.href=github+'/blob/HEAD/'+a.getAttribute('href'))}
+
 const dots=panels.map(p=>{let a=document.createElement('a');a.href='#'+p.id;a.setAttribute('aria-label',p.dataset.name);a.title=p.dataset.name;$('nav').append(a);return a});
 const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 $('#ticks').innerHTML=repeat(120,i=>`<path transform="rotate(${3*i})" d="M0-284v${i%5?4:11}" stroke="var(--ink)" opacity=".55"/>`);
@@ -63,11 +155,11 @@ function draw(x){
  $('#eye').setAttribute('transform',`scale(${eye})`);
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let queued=false,last=-1;
-function render(){queued=false;const y=scrollY,ends=panels.map(s=>s.offsetTop-panels[0].offsetTop);ends[5]=document.documentElement.scrollHeight-innerHeight;
+function render(){queued=false;const y=scrollY,ends=panels.map(s=>s.offsetTop-panels[0].offsetTop);ends[6]=panels[6].offsetTop-$('header').offsetHeight;
  let x=0;for(let i=1;i<ends.length;i++)x+=Math.max(0,Math.min(1,(y-ends[i-1])/Math.max(1,ends[i]-ends[i-1])));
- const index=Math.round(x);if(!reduced.matches||index!==last)draw(reduced.matches?index:x);
+ const index=Math.round(x);if(!reduced.matches||index!==last)draw(Math.min(stages.length-1,reduced.matches?index:x));
  if(index!==last){last=index;dots.forEach((a,i)=>i===index?a.setAttribute('aria-current','step'):a.removeAttribute('aria-current'));$('#caption').textContent=`0${index} / ${panels[index].dataset.name}`}
- document.documentElement.style.setProperty('--read',x*20+'%')}
+ document.documentElement.style.setProperty('--read',x*100/(panels.length-1)+'%')}
 function schedule(){if(!queued){queued=true;requestAnimationFrame(render)}}
 addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);reduced.addEventListener('change',()=>{last=-1;schedule()});render();
 function decide(){const limit=Number($('#cut').value),review=900<limit;const pct=(limit/10)+'%';$('#value').textContent=pct;$('#cut').setAttribute('aria-valuetext',pct);$('output').textContent=review?'Review · rule 1':'Pass · fallback 2';$('output').style.color=review?'var(--rust)':'var(--jade)';$('#iris').style.fill=review?'var(--sun)':'var(--mint)'}

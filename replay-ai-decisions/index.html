@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replay AI decisions without rerunning inference | Hunch</title>
+<meta name="description" content="Compare two confidence thresholds on the same recorded support ticket. See why changing a rule produces a different decision without a new model call.">
+<link rel="canonical" href="https://copyleftdev.github.io/hunch/replay-ai-decisions/">
+<link rel="icon" href="../brand/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guide.css">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunch">
+<meta property="og:title" content="Replay AI decisions without rerunning inference">
+<meta property="og:description" content="Compare two confidence thresholds on the same recorded support ticket. See why changing a rule produces a different decision without a new model call.">
+<meta property="og:url" content="https://copyleftdev.github.io/hunch/replay-ai-decisions/">
+<meta property="og:image" content="https://copyleftdev.github.io/hunch/brand/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hunch: Make AI decisions reproducible. An eye surrounded by geometric petals.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Replay AI decisions without rerunning inference",
+  "description": "Compare two confidence thresholds on the same recorded support ticket. See why changing a rule produces a different decision without a new model call.",
+  "url": "https://copyleftdev.github.io/hunch/replay-ai-decisions/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Hunch",
+    "url": "https://copyleftdev.github.io/hunch/"
+  },
+  "image": "https://copyleftdev.github.io/hunch/brand/social.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://copyleftdev.github.io/hunch/replay-ai-decisions/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hunch",
+          "item": "https://copyleftdev.github.io/hunch/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Replay AI decisions without rerunning inference",
+          "item": "https://copyleftdev.github.io/hunch/replay-ai-decisions/"
+        }
+      ]
+    }
+  }
+}
+</script>
+</head>
+<body>
+<header><a href="../"><img src="../brand/mark.svg" alt="" width="36" height="36">Hunch</a><a href="../#ecosystem">Ecosystem</a><a href="https://copyleftdev.github.io/hunch-registry/">Registry ↗</a></header>
+<main><article>
+<small>Developer guide · Draft 0.2</small>
+<h1>Replay AI decisions without rerunning inference</h1>
+<p>A support ticket says “My subscription was billed twice.” The model chose billing with 95% probability and reported 90% confidence. Would lowering the review threshold change where the ticket goes?</p>
+<h2>Which number does the policy use?</h2>
+<p>Support Route tests confidence, not the probability assigned to billing. At a 92.5% cutoff, 90% falls short and the ticket goes to review. At a 90% cutoff, equality is enough to pass. <a href="../#policy">Move the cutoff in the browser</a> to test the boundary.</p>
+<h2>Compare the two releases</h2>
+<p>After <a href="https://github.com/copyleftdev/hunch-cli#install-the-release">installing the CLI</a> and signing in with <code>gh auth login</code>, run this in a new directory. The clone supplies a synthetic record and its matching evidence. The two installs fetch the rules from GitHub.</p>
+<pre><code>git clone --depth 1 --branch v0.1.0-alpha.7 https://github.com/copyleftdev/hunch-cli.git
+cd hunch-cli
+hunch install copyleftdev/hunch-support-route@1.0.0 first.json --sha256 bcf4246b64c38c1d87a99bc5f7b38e7226ce60a7d348b0523a205ae399801712
+hunch install copyleftdev/hunch-support-route@1.1.0 second.json --sha256 52c722bbb1570f1cc159824494fc6c81905c9f36516ef7fe139060b024564243
+hunch compare first.json second.json 0.2/examples/record.json 0.2/examples/evidence.json</code></pre>
+<p>The last command works offline. Expect <code>["review", 1]</code> for the first policy and <code>["pass", 2]</code> for the second. Rule indices start at zero. The second result is the fallback after two rules. Neither label moves the ticket.</p>
+<h2>What can you reproduce?</h2>
+<p>You can reproduce the policy decision for the same saved judgment. You cannot assume a fresh model call will give the same answer. If you change the input, model or question order, a valid record may no longer match. Treat an incomplete result as a missing comparison, not a pass.</p>
+</article>
+<nav aria-label="Related guides"><small>Related guides</small><a href="../install-playbooks/">Find, install and lock AI playbooks →</a><a href="../publish-playbooks/">Publish a Hunch playbook on GitHub →</a></nav>
+</main>
+</body></html>
