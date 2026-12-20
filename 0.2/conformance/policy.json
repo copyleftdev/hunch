@@ -1,0 +1,14 @@
+[
+ ["zero",[[["noul","lt",0.25,"review"]],"pass"],{"noul":0},["review",0]],
+ ["below",[[["noul","lt",0.25,"review"]],"pass"],{"noul":0.24999999999999997},["review",0]],
+ ["equal",[[["noul","lt",0.25,"review"]],"pass"],{"noul":0.25},["pass",1]],
+ ["missing",[[["noul","lt",0.25,"review"]],"pass"],{},["incomplete",-1]],
+ ["bool",[[["noul","lt",0.25,"review"]],"pass"],{"noul":false},null],
+ ["precedence",[[["result","ge",0.5,"keep"],["call","ge",0.5,"drop_result"]],"drop_call"],{"result":0.5,"call":1},["keep",0]],
+ ["missing-late",[[["result","ge",0.5,"keep"],["call","ge",0.5,"drop_result"]],"drop_call"],{"result":1},["incomplete",-1]],
+ ["bad-late",[[["result","ge",0.5,"keep"],["call","ge",0.5,"execute"]],"drop_call"],{"result":1,"call":1},null],
+ ["explicit-review",[[["choice","eq","__review__","review"],["confidence","lt",0.925,"review"]],"pass"],{"choice":"__review__","confidence":0.2},["review",0]],
+ ["confidence",[[["choice","eq","__review__","review"],["confidence","lt",0.925,"review"]],"pass"],{"choice":"billing","confidence":0.9},["review",1]],
+ ["unknown",[[["confidence","eval",0.5,"review"]],"pass"],{"confidence":0.1},null],
+ ["domain",[[["confidence","lt",0.5,"review"]],"pass"],{"confidence":1.01},null]
+]

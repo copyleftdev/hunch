@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" fill="#142f36">
+<title>Hunch — The shape of a decision</title>
+<rect width="100%" height="100%" fill="#faf5e9"/><g transform="translate(751 150)"><g fill="none" stroke="#142f36" opacity=".4"><circle r="138"/><circle r="168" stroke-dasharray="2 6"/><path d="M-200 0H200M0-150V150M-150-150 150 150M-150 150 150-150"/></g><g transform="scale(2.55)"><g transform="rotate(0)"><path fill="#ee5337" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#ffbd41" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(45)"><path fill="#087e75" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#78c9ab" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(90)"><path fill="#ee5337" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#ffbd41" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(135)"><path fill="#087e75" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#78c9ab" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(180)"><path fill="#ee5337" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#ffbd41" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(225)"><path fill="#087e75" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#78c9ab" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(270)"><path fill="#ee5337" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#ffbd41" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(315)"><path fill="#087e75" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#78c9ab" d="M0 0V-49Q29-26 0 0"/></g>
+<path d="M-33 0Q0-34 33 0Q0 34-33 0" fill="#faf5e9" stroke="#142f36" stroke-width="2"/><circle r="16"/><circle fill="#ffbd41" r="10"/><circle r="5"/></g></g>
+<text x="54" y="181" font-family="Georgia,serif" font-size="170" letter-spacing="-10">Hunch</text>
+<text x="64" y="235" font-family="monospace" font-size="19" letter-spacing="3">THE SHAPE OF A DECISION</text>
+</svg>

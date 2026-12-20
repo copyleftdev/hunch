@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" fill="#142f36">
+<title>Billing: two policies, one recorded judgment</title>
+<rect width="100%" height="100%" fill="#faf5e9"/><g transform="translate(119 114) scale(1.5)"><g transform="rotate(0)"><path fill="#ee5337" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#ffbd41" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(45)"><path fill="#087e75" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#78c9ab" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(90)"><path fill="#ee5337" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#ffbd41" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(135)"><path fill="#087e75" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#78c9ab" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(180)"><path fill="#ee5337" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#ffbd41" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(225)"><path fill="#087e75" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#78c9ab" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(270)"><path fill="#ee5337" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#ffbd41" d="M0 0V-49Q29-26 0 0"/></g>
+<g transform="rotate(315)"><path fill="#087e75" d="M0 0Q-29-26 0-49Q29-26 0 0"/><path fill="#78c9ab" d="M0 0V-49Q29-26 0 0"/></g>
+<path d="M-33 0Q0-34 33 0Q0 34-33 0" fill="#faf5e9" stroke="#142f36" stroke-width="2"/><circle r="16"/><circle fill="#ffbd41" r="10"/><circle r="5"/></g>
+<g stroke="#142f36" stroke-width="2" fill="none"><path d="M211 114H263Q286 114 301 91T345 68H580M263 114Q286 114 301 137T345 160H580"/><path d="M566 60l14 8-14 8M566 152l14 8-14 8"/></g>
+<g font-family="Georgia,serif" font-size="36"><text x="119" y="233" text-anchor="middle">Billing</text><text x="605" y="78" fill="#a33725">Review</text><text x="605" y="170" fill="#086456">Pass</text></g>
+<g font-family="monospace" font-size="19"><text x="32" y="266">90% confidence</text><text x="348" y="55">92.5% cutoff</text><text x="348" y="147">90% cutoff</text><text x="605" y="104">Rule 1</text><text x="605" y="196">Fallback 2</text></g>
+<text x="349" y="261" font-family="Arial,sans-serif" font-size="22">Review only below the cutoff.</text>
+</svg>
