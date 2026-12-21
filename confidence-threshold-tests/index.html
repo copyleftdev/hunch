@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to test AI confidence thresholds | Hunch</title>
+<meta name="description" content="Test equality, adjacent values and explicit review before checking how many decisions a cutoff change affects.">
+<link rel="canonical" href="https://copyleftdev.github.io/hunch/confidence-threshold-tests/">
+<link rel="icon" href="../brand/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guide.css">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunch">
+<meta property="og:title" content="How to test AI confidence thresholds">
+<meta property="og:description" content="Test equality, adjacent values and explicit review before checking how many decisions a cutoff change affects.">
+<meta property="og:url" content="https://copyleftdev.github.io/hunch/confidence-threshold-tests/">
+<meta property="og:image" content="https://copyleftdev.github.io/hunch/brand/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hunch: Make AI decisions reproducible. An eye surrounded by geometric petals.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How to test AI confidence thresholds",
+  "description": "Test equality, adjacent values and explicit review before checking how many decisions a cutoff change affects.",
+  "url": "https://copyleftdev.github.io/hunch/confidence-threshold-tests/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Hunch",
+    "url": "https://copyleftdev.github.io/hunch/"
+  },
+  "image": "https://copyleftdev.github.io/hunch/brand/social.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://copyleftdev.github.io/hunch/confidence-threshold-tests/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hunch",
+          "item": "https://copyleftdev.github.io/hunch/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "How to test AI confidence thresholds",
+          "item": "https://copyleftdev.github.io/hunch/confidence-threshold-tests/"
+        }
+      ]
+    }
+  }
+}
+</script>
+</head>
+<body>
+<header><a href="../"><img src="../brand/mark.svg" alt="" width="36" height="36">Hunch</a><a href="../#ecosystem">Ecosystem</a><a href="https://copyleftdev.github.io/hunch-registry/">Registry ↗</a></header>
+<main><article>
+<small>Developer guide · Draft 0.2</small>
+<h1>How to test AI confidence thresholds</h1>
+<p>For Support Route 1.1.0 the policy sends billing to review below 90%. Write down the intended results before changing the rule.</p>
+<h2>Check the boundary</h2><pre><code>Billing just below 0.90   review · rule 1
+Billing exactly at 0.90   pass   · index 2
+Billing just above 0.90   pass   · index 2
+Explicit review at 0.99   review · rule 0
+Explicit review at 0.10   review · rule 0</code></pre>
+<p>Index 2 is the fallback after two rules. The last case could also match low confidence, so checking only the word “review” would miss a change in precedence.</p>
+<h2>Run the checks offline</h2><p>Copy the <a href="https://github.com/copyleftdev/hunch-cli/tree/v0.1.0-alpha.8#test-confidence-boundaries">author expectations</a> into <code>hunch.tests.json</code> in the matching Support Route checkout. With the standalone CLI installed, run:</p><pre><code>hunch test . --boundaries</code></pre>
+<p>The CLI probes the nearest representable values on each side. Without expectations it reports unverified observations. Passing tests confirm the declared policy, not model accuracy. Use <a href="https://github.com/copyleftdev/jev-decision-lab">Jev Decision Lab</a> to measure the added errors among newly automated cases on labeled data.</p>
+</article>
+<nav aria-label="Related guides"><small>Next steps</small><a href="../#guides">All guides →</a><a href="../publish-playbooks/">Share a Jev playbook on GitHub →</a></nav>
+</main>
+</body></html>

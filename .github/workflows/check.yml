@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir -p _site/brand
           cp index.html guide.css sitemap.xml _site/
-          for guide in replay-ai-decisions install-playbooks publish-playbooks; do
+          for guide in replay-ai-decisions install-playbooks publish-playbooks ai-decision-playbooks playbooks-vs-prompts playbooks-across-languages version-decision-policies confidence-threshold-tests; do
             mkdir -p "_site/$guide"
             cp "$guide/index.html" "_site/$guide/"
           done

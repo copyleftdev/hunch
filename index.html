@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hunch — Open Specification for Reproducible AI Decisions</title>
-<meta name="description" content="Hunch is an open format for AI decision playbooks. Replay recorded judgments, compare confidence thresholds and publish reusable policies without new inference.">
+<title>Hunch — Discover and Share Reusable AI Playbooks</title>
+<meta name="description" content="Find, install and publish reusable AI decision playbooks. Explore Jev recipes, test confidence thresholds and replay decisions without repeating inference.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://copyleftdev.github.io/hunch/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hunch">
 <meta property="og:url" content="https://copyleftdev.github.io/hunch/">
-<meta property="og:title" content="Hunch — Make AI decisions reproducible">
-<meta property="og:description" content="Change a confidence threshold and replay a decision without asking the model twice. Try the interactive example in Hunch Draft 0.2.">
+<meta property="og:title" content="Hunch — Why build the same AI decision twice?">
+<meta property="og:description" content="Find a Jev playbook, inspect the rules and adapt them to your application. Publish your own without sharing private evidence.">
 <meta property="og:image" content="https://copyleftdev.github.io/hunch/brand/social.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,14 +21,19 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Hunch — Open Specification for Reproducible AI Decisions",
+  "name": "Hunch — Discover and Share Reusable AI Playbooks",
   "url": "https://copyleftdev.github.io/hunch/",
   "image": "https://copyleftdev.github.io/hunch/brand/social.png",
   "inLanguage": "en",
   "hasPart": [
     {"@type":"TechArticle","url":"https://copyleftdev.github.io/hunch/replay-ai-decisions/","headline":"Replay AI decisions without rerunning inference"},
     {"@type":"TechArticle","url":"https://copyleftdev.github.io/hunch/install-playbooks/","headline":"Find, install and lock AI playbooks"},
-    {"@type":"TechArticle","url":"https://copyleftdev.github.io/hunch/publish-playbooks/","headline":"Publish a Hunch playbook on GitHub"}
+    {"@type":"TechArticle","url":"https://copyleftdev.github.io/hunch/publish-playbooks/","headline":"Publish a Hunch playbook on GitHub"},
+    {"@type":"TechArticle","url":"https://copyleftdev.github.io/hunch/ai-decision-playbooks/","headline":"What is an AI decision playbook?"},
+    {"@type":"TechArticle","url":"https://copyleftdev.github.io/hunch/playbooks-vs-prompts/","headline":"AI playbooks vs prompts"},
+    {"@type":"TechArticle","url":"https://copyleftdev.github.io/hunch/playbooks-across-languages/","headline":"Reuse AI decision logic across languages"},
+    {"@type":"TechArticle","url":"https://copyleftdev.github.io/hunch/version-decision-policies/","headline":"How to version AI decision policies"},
+    {"@type":"TechArticle","url":"https://copyleftdev.github.io/hunch/confidence-threshold-tests/","headline":"How to test AI confidence thresholds"}
   ],
   "about": {
     "@type": "TechArticle",
@@ -68,6 +73,11 @@ h2{font-size:clamp(38px,4.6vw,84px);line-height:1.04}
 @media(max-width:410px){footer #caption{display:none}footer{justify-content:center}.routes a{font-size:13px}}
 main{display:block}.story{display:grid;grid-template-columns:46% 54%}
 @media(max-width:760px),(max-height:540px),print{.story{display:block}}
+.story article,.story section{min-width:0}.story code{overflow-wrap:anywhere;font-size:.9em}
+#why h1{font-size:clamp(44px,5.6vw,100px)}.start{display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;margin-top:20px}.start .button{margin:0}.start a,.quick a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600}
+.quick{display:flex;gap:0 20px;flex-wrap:wrap;margin-top:10px}.quick a{color:var(--jade);font-size:15px}
+#find{cursor:text;border:1px solid var(--ink);padding:10px;background:var(--paper);color:var(--ink);font:inherit;margin:10px 0}#matches{font-size:15px}.guide [hidden]{display:none}
+@media(max-width:760px){#why h1{font-size:clamp(36px,10.5vw,60px)}.start{margin-top:14px}.quick{margin-top:0}.start a{font-size:15px}}
 </style>
 </head>
 <body>
@@ -85,12 +95,33 @@ main{display:block}.story{display:grid;grid-template-columns:46% 54%}
 <g id="eye"><path d="M-84 0 Q0-91 84 0 Q0 91-84 0" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/><circle r="41" fill="var(--ink)"/><circle id="iris" r="25" fill="var(--sun)"/><circle r="13" fill="var(--ink)"/><circle cx="-6" cy="-7" r="5" fill="var(--paper)"/></g>
 </svg></figure>
 <article>
-<section id="why" data-name="Origin"><div class="mini">The shape of a decision · Draft 0.2</div><h1>Make AI decisions <em>reproducible.</em></h1><p class="intro">Hunch is an open format for sharing AI playbooks and testing new rules against recorded judgments without running inference again.</p><p>I wanted to borrow a Jev playbook, change one rule and see what happened, without rebuilding someone else’s app.</p><a class="go" href="#evidence"><span aria-hidden="true">↓</span>Unfold a decision</a></section>
-<section id="evidence" data-name="Evidence"><div class="mini">01 / Evidence</div><h2>Separate AI playbooks from <em>private data.</em></h2><blockquote>“My subscription was billed twice.”</blockquote><p>This is a sample support ticket. The recipe asks which queue should handle it. Share the recipe and keep the ticket and its recorded request private.</p><a class="go" href="https://github.com/copyleftdev/hunch/blob/main/0.2/examples/evidence.json">View sample evidence ↗</a></section>
-<section id="judgment" data-name="Judgment"><div class="mini">02 / Judgment</div><h2>Preserve model <em>confidence.</em></h2><p>The model picked billing. Its reported confidence differs from the probability it assigned to billing. Hunch keeps both so a reader knows which number the rule uses.</p><dl><div><dt>Choice</dt><dd>Billing</dd></div><div><dt>Billing probability</dt><dd>95%</dd></div><div><dt>Confidence</dt><dd>90%</dd></div></dl><a class="go" href="https://github.com/copyleftdev/hunch/blob/main/0.2/examples/record.json">Inspect the record ↗</a></section>
-<section id="policy" data-name="Policy"><div class="mini">03 / Policy · Try it</div><h2>Set a confidence <em>threshold.</em></h2><p>Send this ticket for review if confidence falls below the cutoff. Move the cutoff to 90% or less and the same answer passes. This replay runs in your browser.</p><div class="demo"><div class="row"><label for="cut">Confidence cutoff</label><strong id="value">92.5%</strong></div><input id="cut" type="range" min="800" max="1000" step="1" value="925"><div class="row"><span>Outcome</span><output for="cut">Review · rule 1</output></div><button id="reset">Reset to 92.5%</button></div></section>
-<section id="replay" data-name="Replay"><div class="mini">04 / Replay</div><h2>Replay AI decisions without <em>new inference.</em></h2><p>With the same record and policy, Python and Rust readers should agree on the outcome and the rule that produced it. Change the ticket, question order or model, and the old record no longer matches.</p><p>Hunch returns <strong>incomplete</strong> for a valid but different request. A malformed record is <strong>invalid</strong>. Neither counts as a pass.</p><a class="go" href="replay-ai-decisions/">Compare two confidence thresholds →</a><a class="go" href="https://github.com/copyleftdev/hunch/blob/main/0.2/examples/route.json">See the routing recipe ↗</a></section>
-<section id="share" data-name="Exchange"><div class="mini">05 / Exchange</div><h2>Share AI playbooks across <em>languages.</em></h2><p>Start with the routing recipe. Read the rules, run the test cases, or write a reader in your own language. Hunch describes a decision. Your application decides whether to act.</p><a id="repo" class="button" href="https://github.com/copyleftdev/hunch">Explore Hunch on GitHub ↗</a><div class="links"><a href="https://github.com/copyleftdev/hunch/blob/main/0.2/recipe.schema.json">Recipe schema</a><a href="https://github.com/copyleftdev/hunch/blob/main/0.2/conformance/playbook.jsonl">Test cases</a><a href="#why">Back to top ↑</a></div></section>
+<section id="why" data-name="Discover">
+<div class="mini">The shape of a decision · Draft 0.2</div>
+<h1>Why build the same AI decision <em>twice?</em></h1>
+<p class="intro">Hunch is an open format for sharing AI decision playbooks. Borrow a Jev playbook and adapt its rules without rebuilding the author’s app.</p>
+<div class="start"><a class="button" href="https://copyleftdev.github.io/hunch-registry/">Explore playbooks ↗</a><a href="publish-playbooks/">Publish a playbook</a></div>
+<div class="quick"><a href="#examples">Search examples</a><a href="#policy">Try the slider</a><a href="https://github.com/copyleftdev/hunch/blob/main/0.2/SPECIFICATION.md">Read the spec</a></div></section>
+<section id="evidence" data-name="Inspect"><div class="mini">01 / Inspect</div>
+<h2>Know what you’re <em>borrowing.</em></h2><blockquote>“My subscription was billed twice.”</blockquote>
+<p>Support Route asks which queue should handle a ticket and when a person should check the answer. Read the questions and rules without running anyone else’s application.</p>
+<p>This ticket is synthetic. Share the recipe and keep real tickets and recorded requests private.</p>
+<div class="quick"><a href="https://github.com/copyleftdev/hunch/blob/main/0.2/examples/route.json">See the routing recipe ↗</a><a href="https://github.com/copyleftdev/hunch/blob/main/0.2/examples/evidence.json">Sample evidence ↗</a></div></section>
+<section id="judgment" data-name="Try"><div class="mini">02 / Try</div><h2>Would you send this to <em>billing?</em></h2>
+<p>In this saved example the model picked billing. The playbook checks confidence, not the probability assigned to billing. At a 92.5% cutoff the ticket goes to review.</p>
+<dl><div><dt>Choice</dt><dd>Billing</dd></div><div><dt>Billing probability</dt><dd>95%</dd></div><div><dt>Confidence</dt><dd>90%</dd></div></dl>
+<div class="quick"><a href="#policy">Change the cutoff ↓</a><a href="https://github.com/copyleftdev/hunch/blob/main/0.2/examples/record.json">Inspect the record ↗</a></div></section>
+<section id="policy" data-name="Adapt"><div class="mini">03 / Adapt</div><h2>Their playbook. <em>Your call.</em></h2>
+<p>Move the cutoff to 90%. The same billing answer now passes because only confidence below the cutoff triggers this rule. Your browser replays the decision without calling a model.</p>
+<div class="demo"><div class="row"><label for="cut">Confidence cutoff</label><strong id="value">92.5%</strong></div><input id="cut" type="range" min="800" max="1000" step="1" value="925"><div class="row"><span>Outcome</span><output for="cut">Review · rule 1</output></div><button id="reset">Reset to 92.5%</button></div>
+<noscript><style>.demo{display:none}</style>At 92.5%: review. At 90%: pass.</noscript><div class="quick"><a href="replay-ai-decisions/">Replay both versions →</a></div></section>
+<section id="replay" data-name="Install"><div class="mini">04 / Install</div><h2>Keep the version <em>you tested.</em></h2>
+<p>I wanted to borrow a Jev playbook, change one rule and see what happened. Support Route has two releases so you can do just that.</p>
+<p>Choose 1.0.0 for the 92.5% cutoff or 1.1.0 for 90%. Pin the release in your project so a new tag won’t silently change your rules.</p>
+<a class="go" href="install-playbooks/">Install and lock a playbook →</a></section>
+<section id="share" data-name="Publish"><div class="mini">05 / Publish</div><h2>Share the recipe. <em>Keep the data.</em></h2>
+<p>Fork a playbook under its license or start from the template. Publish questions, rules and synthetic examples in your own GitHub repository. You choose the license for your original work and maintain your releases.</p>
+<p>Keep credentials, customer records and private judgments out of the package. Your application decides whether to act.</p>
+<a class="button" href="https://github.com/copyleftdev/hunch-template">Start with the template ↗</a></section>
 <a class="go" href="#ecosystem">Explore the ecosystem ↓</a>
 </article></div>
 <section id="ecosystem" data-name="Ecosystem" aria-labelledby="guide-title">
@@ -100,7 +131,17 @@ main{display:block}.story{display:grid;grid-template-columns:46% 54%}
 <h2 id="guide-title">How Hunch <em>fits together.</em></h2>
 <p class="intro">Authors publish playbooks in their own GitHub repositories. You can borrow a rule, replay a decision or write your own reader.</p>
 <a href="#examples">See example playbooks ↓</a>
-<div class="links"><a href="replay-ai-decisions/">Replay a decision</a><a href="install-playbooks/">Install and lock playbooks</a><a href="publish-playbooks/">Publish a playbook</a></div>
+<h3 id="guides" style="scroll-margin-top:var(--bar);margin-top:28px">Developer guides</h3>
+<div class="links" style="display:grid;gap:0">
+<a href="ai-decision-playbooks/">What is an AI decision playbook?</a>
+<a href="playbooks-vs-prompts/">Compare playbooks and prompts</a>
+<a href="playbooks-across-languages/">Reuse a Python decision in another language</a>
+<a href="replay-ai-decisions/">Replay a decision</a>
+<a href="confidence-threshold-tests/">Test confidence thresholds</a>
+<a href="version-decision-policies/">Version a decision policy</a>
+<a href="install-playbooks/">Install and lock playbooks</a>
+<a href="publish-playbooks/">Share a Jev playbook on GitHub</a></div>
+<p>To measure the effect of changing a cutoff on labeled answers, try <a href="https://github.com/copyleftdev/jev-decision-lab">Jev Decision Lab ↗</a>.</p>
 </div>
 <div>
 <div class="item"><h3>Find a playbook</h3>
@@ -116,25 +157,40 @@ main{display:block}.story{display:grid;grid-template-columns:46% 54%}
 <p>Start with the template. Edit the questions and policy, then run <code>hunch try .</code> on synthetic examples. Keep private evidence out of the repository.</p>
 <p>Tag a release to match the version in <code>hunch.toml</code>. Add the <code>hunch-playbook</code> topic to opt into discovery. The registry can lag behind a new tag.</p>
 <div class="links"><a href="https://github.com/copyleftdev/hunch-template/generate">Create a playbook ↗</a><a href="https://github.com/copyleftdev/hunch-template#readme">Author guide ↗</a></div></div>
+<div class="item" id="spec" style="scroll-margin-top:var(--bar)"><h3>Why not just share a Python script?</h3>
+<p>A script works if we both want the same implementation. If your service uses Rust and mine uses Python, we can share the questions and rules instead. Compatible readers should return the same decision and matched rule for the same record and policy.</p>
+<p>Change the input, question order or model and the old record no longer matches. A valid mismatch is incomplete. A malformed record is invalid. Neither counts as a pass.</p>
+<div class="links"><a id="repo" href="https://github.com/copyleftdev/hunch">Hunch on GitHub ↗</a><a href="https://github.com/copyleftdev/hunch/blob/main/0.2/recipe.schema.json">Recipe schema</a><a href="https://github.com/copyleftdev/hunch/blob/main/0.2/conformance/playbook.jsonl">Test cases</a></div></div>
 <div class="item"><h3>Build a reader in any language</h3>
 <p>Draft 0.2 defines how recipes, records and evidence fit together. Use the conformance cases to check that your reader returns the expected decision and rule index. The format doesn’t require GitHub or the Hunch CLI.</p>
 <div class="links"><a href="https://github.com/copyleftdev/hunch/blob/main/0.2/SPECIFICATION.md">Read the spec ↗</a><a href="https://github.com/copyleftdev/hunch/tree/main/0.2/conformance">Conformance suite ↗</a></div></div>
 </div></div>
 <div class="guide" id="examples" style="scroll-margin-top:var(--bar)">
-<div><div class="mini">Playbook directory</div><h2>What needs <em>review?</em></h2><p>Open a repository to see the questions, rules and examples behind each decision.</p></div>
+<div><div class="mini">Playbook directory</div><h2>What problem are you <em>solving?</em></h2>
+<div id="filter" hidden><label for="find">Search featured examples</label><input id="find" type="search" placeholder="Try security or captions"><div id="matches" role="status"></div></div>
+<div class="links"><a href="https://copyleftdev.github.io/hunch-registry/">Search the full registry ↗</a><a href="publish-playbooks/">Publish your own →</a></div></div>
 <div class="examples">
+<div class="item"><a href="https://copyleftdev.github.io/hunch-registry/#security">Hunch Security</a><p>Classify documented OWASP findings or flag possible duplicates for human review.</p></div>
 <div class="item"><a href="https://github.com/copyleftdev/hunch-support-route">Support Route</a><p>Should a human check the queue chosen for a ticket?</p></div>
 <div class="item"><a href="https://github.com/copyleftdev/hunch-issue-intake">Issue Intake</a><p>Does a bug report give a maintainer enough detail to reproduce the problem?</p></div>
 <div class="item"><a href="https://github.com/copyleftdev/hunch-catalog-match">Catalog Match</a><p>Could two listings describe the same product, or are they different variants?</p></div>
 <div class="item"><a href="https://github.com/copyleftdev/hunch-claim-check">Claim Check</a><p>Does the supplied passage support an editorial claim?</p></div>
 <div class="item"><a href="https://github.com/copyleftdev/hunch-doc-drift">Doc Drift</a><p>Does a README command contradict the CLI’s own help?</p></div>
-<div class="item"><a href="https://github.com/copyleftdev/hunch-caption-gap">Caption Gap</a><p>Did the subtitles leave out a condition that changes what the speaker meant?</p></div>
+<div class="item"><a href="https://github.com/copyleftdev/hunch-caption-gap">Caption Gap</a><p>Check captions for accessibility. Did the subtitles omit a condition that changes what the speaker meant?</p></div>
 </div></div>
 <div class="links"><a href="#why">Back to top ↑</a><a href="#policy">Try the cutoff</a><a href="https://github.com/copyleftdev/hunch">Hunch on GitHub ↗</a></div>
 </section></main>
-<footer><span id="caption">00 / Origin</span><nav aria-label="Chapters"></nav><div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></footer>
+<footer><span id="caption">00 / Discover</span><nav aria-label="Chapters"></nav><div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></footer>
 <script>
 const $=s=>document.querySelector(s), panels=[...document.querySelectorAll('section')];
+const examples=[...document.querySelectorAll('#examples .item')];
+$('#filter').hidden=false;
+$('#find').oninput=()=>{
+ const terms=$('#find').value.toLowerCase().trim().split(/\s+/);
+ for(const item of examples){const text=Array.from(item.children,node=>node.textContent).join(' ').toLowerCase();item.hidden=!terms.every(term=>text.includes(term))}
+ const count=examples.filter(item=>!item.hidden).length;
+ $('#matches').textContent=count?`${count} of ${examples.length} shown`:'No featured match. Try the full registry.';
+};
 
 const dots=panels.map(p=>{let a=document.createElement('a');a.href='#'+p.id;a.setAttribute('aria-label',p.dataset.name);a.title=p.dataset.name;$('nav').append(a);return a});
 const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');

@@ -1,8 +1,56 @@
 ![Hunch: The shape of a decision](brand/banner.svg)
 
-# Hunch
+# Hunch · Portable AI decision playbooks
 
-Hunch is an experimental specification for sharing a decision recipe separately from its evidence. You can change a rule and replay a matching recorded judgment without calling the model again.
+**Why build the same AI decision twice?** Hunch is an open specification and package ecosystem for sharing AI decision playbooks across applications and programming languages.
+
+[Explore playbooks](https://copyleftdev.github.io/hunch-registry/) · [Try the interactive example](https://copyleftdev.github.io/hunch/#policy) · [Install the CLI](https://github.com/copyleftdev/hunch-cli#install-the-release) · [Publish your own](https://copyleftdev.github.io/hunch/publish-playbooks/)
+
+## Why Hunch?
+
+You've worked out what to ask Jev, which answers matter and when a human should intervene. How do you share that work with a developer who uses a different stack?
+
+You could send them your application. Or you could send them a Hunch.
+
+A playbook describes the questions, required evidence and rules for interpreting an answer. Other developers can inspect it, try supplied examples, pin a release or fork the source under its license. Your application keeps control of execution.
+
+| Share in the playbook | Keep private |
+| --- | --- |
+| Questions and supported answers | Customer records and request logs |
+| Review rules and thresholds | Credentials and application internals |
+| Synthetic examples and expected outcomes | Real evidence and recorded judgments |
+
+## Try an existing playbook
+
+Install the [standalone alpha CLI](https://github.com/copyleftdev/hunch-cli#install-the-release) and authenticate GitHub CLI with `gh auth login` for GitHub downloads. Search by task, then try a release without adding it to a project:
+
+```sh
+hunch search security --public
+hunch try copyleftdev/hunch-owasp-triage@1.0.0
+```
+
+This [security playbook](https://github.com/copyleftdev/hunch-owasp-triage/tree/v1.0.0) classifies existing findings. It doesn't scan targets. The CLI replays synthetic examples without calling a model. In a new, empty directory:
+
+```sh
+hunch init --project
+hunch add copyleftdev/hunch-owasp-triage@1.0.0
+```
+
+Commit `hunch.project.json` and `hunch.lock` together. Run `hunch install` to restore the pinned dependencies. [Installation guide](https://copyleftdev.github.io/hunch/install-playbooks/)
+
+## Where to start
+
+| I want to… | Start here |
+| --- | --- |
+| Find a playbook or run a catalog | [Registry](https://copyleftdev.github.io/hunch-registry/) · [Indexer](https://github.com/copyleftdev/hunch-registry) |
+| Adapt an existing decision | [Support Route](https://github.com/copyleftdev/hunch-support-route) · [Caption Gap](https://github.com/copyleftdev/hunch-caption-gap) · [Doc Drift](https://github.com/copyleftdev/hunch-doc-drift) |
+| Check policy boundaries | [CLI tests and author expectations](https://github.com/copyleftdev/hunch-cli#test-confidence-boundaries) |
+| Measure a cutoff change on labeled Jev answers | [Jev Decision Lab](https://github.com/copyleftdev/jev-decision-lab), a separate offline exercise |
+| Publish from my GitHub account | [Author template](https://github.com/copyleftdev/hunch-template) · [Publishing guide](https://copyleftdev.github.io/hunch/publish-playbooks/) |
+
+## Implement the specification
+
+This repository contains the experimental draft, schemas, conformance suite and example reader. The CLI and registry live in separate repositories. A compatible reader can replay a policy on matching recorded answers without repeating inference. A fresh model call need not return the same answer.
 
 [Draft 0.2](0.2/SPECIFICATION.md) · [Schemas and suite 0.2.1](0.2/README.md) · [Design notes](0.2/REVIEW.md) · [Contributing](CONTRIBUTING.md)
 

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reuse AI decision logic across languages | Hunch</title>
+<meta name="description" content="Compare a Python script with a portable Hunch recipe and check another reader against the same policy fixtures.">
+<link rel="canonical" href="https://copyleftdev.github.io/hunch/playbooks-across-languages/">
+<link rel="icon" href="../brand/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guide.css">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunch">
+<meta property="og:title" content="Reuse AI decision logic across languages">
+<meta property="og:description" content="Compare a Python script with a portable Hunch recipe and check another reader against the same policy fixtures.">
+<meta property="og:url" content="https://copyleftdev.github.io/hunch/playbooks-across-languages/">
+<meta property="og:image" content="https://copyleftdev.github.io/hunch/brand/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hunch: Make AI decisions reproducible. An eye surrounded by geometric petals.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Reuse AI decision logic across languages",
+  "description": "Compare a Python script with a portable Hunch recipe and check another reader against the same policy fixtures.",
+  "url": "https://copyleftdev.github.io/hunch/playbooks-across-languages/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Hunch",
+    "url": "https://copyleftdev.github.io/hunch/"
+  },
+  "image": "https://copyleftdev.github.io/hunch/brand/social.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://copyleftdev.github.io/hunch/playbooks-across-languages/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hunch",
+          "item": "https://copyleftdev.github.io/hunch/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Reuse AI decision logic across languages",
+          "item": "https://copyleftdev.github.io/hunch/playbooks-across-languages/"
+        }
+      ]
+    }
+  }
+}
+</script>
+</head>
+<body>
+<header><a href="../"><img src="../brand/mark.svg" alt="" width="36" height="36">Hunch</a><a href="../#ecosystem">Ecosystem</a><a href="https://copyleftdev.github.io/hunch-registry/">Registry ↗</a></header>
+<main><article>
+<small>Developer guide · Draft 0.2</small>
+<h1>Reuse AI decision logic across languages</h1>
+<p>If both teams use the same Python service, share the script. If one team needs Rust or TypeScript, translating every if statement by hand leaves room for a small but consequential change.</p>
+<h2>Compare the rule as well as the result</h2><p>A reader that implements “below” as “at or below” will disagree at equality. Two readers might also return review for different reasons. Compare the outcome and the zero-based index of the first matching rule, not just the label.</p>
+<h2>Check a second implementation</h2><p>Start with the <a href="https://github.com/copyleftdev/hunch/blob/main/0.2/SPECIFICATION.md">Draft 0.2 rules</a>. Run the same <a href="https://github.com/copyleftdev/hunch/tree/main/0.2/conformance">conformance fixtures</a> through both readers. Compare the expected results including invalid inputs and incomplete matches.</p>
+<p>For an end-to-end example, <a href="../replay-ai-decisions/">run the reference reader</a> and supply the same three files to your reader. Hunch supplies the contract. Your application still provides the runtime and authorizes any action.</p>
+</article>
+<nav aria-label="Related guides"><small>Next steps</small><a href="../#guides">All guides →</a><a href="../publish-playbooks/">Share a Jev playbook on GitHub →</a></nav>
+</main>
+</body></html>

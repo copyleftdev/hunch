@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is an AI decision playbook? | Hunch</title>
+<meta name="description" content="See how evidence, questions, recorded answers and rules fit together in a support ticket example.">
+<link rel="canonical" href="https://copyleftdev.github.io/hunch/ai-decision-playbooks/">
+<link rel="icon" href="../brand/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guide.css">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Hunch">
+<meta property="og:title" content="What is an AI decision playbook?">
+<meta property="og:description" content="See how evidence, questions, recorded answers and rules fit together in a support ticket example.">
+<meta property="og:url" content="https://copyleftdev.github.io/hunch/ai-decision-playbooks/">
+<meta property="og:image" content="https://copyleftdev.github.io/hunch/brand/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hunch: Make AI decisions reproducible. An eye surrounded by geometric petals.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "What is an AI decision playbook?",
+  "description": "See how evidence, questions, recorded answers and rules fit together in a support ticket example.",
+  "url": "https://copyleftdev.github.io/hunch/ai-decision-playbooks/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "Hunch",
+    "url": "https://copyleftdev.github.io/hunch/"
+  },
+  "image": "https://copyleftdev.github.io/hunch/brand/social.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://copyleftdev.github.io/hunch/ai-decision-playbooks/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Hunch",
+          "item": "https://copyleftdev.github.io/hunch/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "What is an AI decision playbook?",
+          "item": "https://copyleftdev.github.io/hunch/ai-decision-playbooks/"
+        }
+      ]
+    }
+  }
+}
+</script>
+</head>
+<body>
+<header><a href="../"><img src="../brand/mark.svg" alt="" width="36" height="36">Hunch</a><a href="../#ecosystem">Ecosystem</a><a href="https://copyleftdev.github.io/hunch-registry/">Registry ↗</a></header>
+<main><article>
+<small>Developer guide · Draft 0.2</small>
+<h1>What is an AI decision playbook?</h1>
+<p>A playbook tells an application what to ask and what to do with the answer. In Hunch the playbook can travel without the customer data it was designed for.</p>
+<h2>Follow one ticket</h2><p>Imagine a customer writes, “My subscription was billed twice.” The question asks which support queue should handle it. Billing is a possible answer. The policy asks a different question: should a person check the suggested queue?</p>
+<p>For this example, billing has 95% probability and the recorded confidence is 90%. The rule checks confidence. At a 92.5% cutoff the proposed route needs review. A pass at 90% is a label, not permission to send a ticket.</p>
+<h2>Which files travel?</h2><p>Compare the <a href="https://github.com/copyleftdev/hunch/blob/main/0.2/examples/route.json">recipe</a>, <a href="https://github.com/copyleftdev/hunch/blob/main/0.2/examples/record.json">record</a> and <a href="https://github.com/copyleftdev/hunch/blob/main/0.2/examples/evidence.json">synthetic evidence</a>. Publish the recipe after checking it for sensitive content. Use invented examples in place of private records. Try the <a href="../#policy">same decision at another cutoff</a>.</p>
+</article>
+<nav aria-label="Related guides"><small>Next steps</small><a href="../#guides">All guides →</a><a href="../publish-playbooks/">Share a Jev playbook on GitHub →</a></nav>
+</main>
+</body></html>
